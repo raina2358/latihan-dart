@@ -1,0 +1,82 @@
+latihan 1
+class Produk {
+  String nama;
+  String harga;
+  Produk(this.nama, this.harga);
+}
+
+extension ProdukInfo on Produk {
+  void info() {
+    print('Produk: $nama, Harga: $harga!');
+    }
+}
+
+void main() {
+  var produk = Produk('laptop', '5.000.000');
+  produk.info();
+}
+
+latihan 2
+class Kendaraan {
+  void bergerak() {
+    print('Kendaraan sedang bergerak.');
+  }
+}
+
+class Sepeda extends Kendaraan {}
+
+
+void main() {
+  var sepeda = Sepeda();
+  sepeda.bergerak();
+
+}
+
+latihan 3
+mixin Lembur {
+  void lemburJam(String nama, int jam) {
+    if (jam > 2){
+      print('$nama lembur: Tambahkan gaji');
+    }else {
+      print('$nama lembur: Tidak cukup lama');
+    }
+  }
+}
+
+class Staff with Lembur {
+  String nama;
+  Staff (this.nama);
+}
+
+void main() {
+  var staff1 = Staff ('Nurul');
+  staff1.lemburJam(staff1.nama, 1);
+  
+  var staff2 = Staff ('Nuri');
+  staff2.lemburJam(staff1.nama, 2);
+}
+
+latihan 4
+enum JenjangPendidikan { sd, smp, sma, kuliah }
+
+void main() {
+  JenjangPendidikan status = JenjangPendidikan.smp;
+
+  
+  switch (status) {
+    case JenjangPendidikan.sd:
+        print('Aku Masih SD.');
+        break;
+    case JenjangPendidikan.smp:
+      print('Aku Masih SMP.');
+      break;
+      
+    case JenjangPendidikan.sma:
+      print('Aku Masih SMA');
+      break;
+      
+    case JenjangPendidikan.kuliah:
+      print('Aku Masih KULIAH');
+      break;
+  }
+}
